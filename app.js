@@ -1,3 +1,4 @@
+const escapeHtml = (v) => String(v ?? "").replace(/[&<>"'\`]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;", "\`": "&#96;" }[c]));
 import { CHAINEXIT_CONFIG } from "./config.js";
 import { buildLifiQuoteUrl, fetchLifiEscapeQuote, formatBaseUnits, getFeeReceiverForChain, toBaseUnits } from "./lifi.js";
 
@@ -165,15 +166,15 @@ function renderQuoteResult(q, isSimulated = false) {
       <span class="pill-safe">Fee: 0.30% → ${q.receiver.slice(0, 10)}…${q.receiver.slice(-6)}</span>
     </div>
     <div class="quote-summary">
-      <div class="quote-box"><span>Route Tool</span><strong>${q.tool}</strong></div>
-      <div class="quote-box"><span>Estimated Output</span><strong>${estOut} ${q.toSymbol}</strong></div>
-      <div class="quote-box"><span>Min Output (Slippage)</span><strong>${minOut} ${q.toSymbol}</strong></div>
+      <div class="quote-box"><span>Route Tool</span><strong>${escapeHtml(q.tool)}</strong></div>
+      <div class="quote-box"><span>Estimated Output</span><strong>${estOut} ${escapeHtml(q.toSymbol)}</strong></div>
+      <div class="quote-box"><span>Min Output (Slippage)</span><strong>${minOut} ${escapeHtml(q.toSymbol)}</strong></div>
       <div class="quote-box"><span>Est. Time</span><strong>${q.executionDurationSec != null ? q.executionDurationSec + "s" : "N/A"}</strong></div>
     </div>
     <div style="font-size:0.78rem;color:var(--muted);margin-bottom:8px;word-break:break-all;">
-      <strong>LI.FI Request URL:</strong> ${q.url}
+      <strong>LI.FI Request URL:</strong> ${escapeHtml(q.url)}
     </div>
-    <pre class="tx-json" id="unsignedTxPre">${txPreview}</pre>
+    <pre class="tx-json" id="unsignedTxPre">${escapeHtml(txPreview)}</pre>
     <div class="router-actions" style="margin-top:10px;">
       <button type="button" id="btnCopyTx" class="btn-secondary btn-small">Copy Unsigned Tx JSON</button>
     </div>
@@ -247,7 +248,7 @@ document.addEventListener("DOMContentLoaded", () => {
       const quote = await fetchLifiEscapeQuote(input);
       renderQuoteResult(quote, false);
     } catch (err) {
-      box.innerHTML = `<p style="color:var(--danger)"><strong>Quote error:</strong> ${err.message}</p>`;
+      box.innerHTML = `<p style="color:var(--danger)"><strong>Quote error:</strong> ${escapeHtml(err.message)}</p>`;
     }
   });
 
@@ -281,7 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } catch (err) {
       const box = document.getElementById("quoteResult");
       box.classList.remove("hidden");
-      box.innerHTML = `<p style="color:var(--danger)"><strong>Input error:</strong> ${err.message}</p>`;
+      box.innerHTML = `<p style="color:var(--danger)"><strong>Input error:</strong> ${escapeHtml(err.message)}</p>`;
     }
   });
 });

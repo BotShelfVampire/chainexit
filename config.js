@@ -144,3 +144,7 @@ export const CHAINEXIT_CONFIG = {
     }
   ]
 };
+
+// Fee recipients are pinned: frozen at load, never read from URL, cookies or storage.
+Object.freeze(CHAINEXIT_CONFIG.feeReceivers);
+Object.freeze(CHAINEXIT_CONFIG);
