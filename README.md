@@ -1,0 +1,13 @@
+# ChainExit
+
+Non-custodial token migration deadline checker and LI.FI exit swap router.
+
+Live: https://botshelfvampire.github.io/chainexit/
+
+Checks deadlines for token migrations (ICX to SODA, deadline 31 Dec 2026; CPOOL to CLEAR; THOR to METRO) and quotes an exit swap into USDC, ETH or SOL through LI.FI. The unsigned transaction is signed in your own wallet. A transparent 0.30% distribution fee is shown with every quote.
+
+Part of the [SwapRoute](https://botshelfvampire.github.io/) family of non-custodial crypto tools. No tool asks for private keys or seed phrases.
+
+## License
+
+MIT
