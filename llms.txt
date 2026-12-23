@@ -1,0 +1,21 @@
+# ChainExit
+
+> ChainExit is a free, non-custodial, MIT-licensed static web tool that lists officially announced token migrations with their deadlines and official links, and prepares unsigned LI.FI swap transactions so holders can exit a migrating token to USDC, ETH or SOL on EVM chains or Solana. It never asks for private keys or seed phrases; every transaction is signed in the user's own wallet.
+
+Live URL: https://botshelfvampire.github.io/chainexit/
+
+## Tracked migrations and deadlines
+- ICX -> SODA (ICON): deadline Dec 31, 2026 (ICON network shutdown). Pending SODAX Migrate requests require a support ticket by Dec 31, 2026.
+- CPOOL -> CLEAR (Clearpool): official 1:1 ERC-20 swap window Nov 17, 2026 to Feb 17, 2027.
+- THOR -> METRO: TIP-19 migration window Dec 21, 2026 to Dec 21, 2027 (12:00 UTC).
+
+## Supported exit chains
+- Ethereum, Arbitrum, Base, OP Mainnet, Polygon, BNB Chain, Solana (via LI.FI routing).
+
+## Fees and custody
+- Transparent 0.30% (30 bps) LI.FI routing fee, disclosed before signing.
+- Non-custodial: unsigned transaction payloads only; users verify official URLs and contracts before signing.
+
+## Pages
+- [Home](https://botshelfvampire.github.io/chainexit/)
+- [Sitemap](https://botshelfvampire.github.io/chainexit/sitemap.xml)
