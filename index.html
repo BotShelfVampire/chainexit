@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChainExit — Non-Custodial Token Migration & Emergency Escape Router</title>
+  <meta name="description" content="Verify official token migration deadlines (ICX→SODA Dec 31, CPOOL→CLEAR Feb 17, THOR→METRO) and prepare non-custodial LI.FI escape swaps with transparent 0.30% routing fee." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">MIT OSS</span>
+        <strong>ChainExit</strong>
+        <span class="brand-sub" data-i18n="brandSub">Emergency Migration &amp; Escape Router</span>
+      </div>
+      <div class="topbar-actions">
+        <span class="pill-safe" data-i18n="zeroCustody">Zero-Custody · No Keys</span>
+        <button id="langToggle" class="btn-ghost" type="button">日本語 / EN</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker" data-i18n="heroKicker">OPEN ON-CHAIN SAFETY NET · DECEMBER 2026</div>
+      <h1 data-i18n="heroTitle">Don't Let a Token Migration Deadline Freeze Your Funds.</h1>
+      <p class="hero-lead" data-i18n="heroLead">
+        Zero-custody, MIT-licensed emergency safety infrastructure that prevents avoidable liquidations and stranded cross-chain funds.
+      </p>
+      <div class="hero-metrics">
+        <div class="metric-card">
+          <span class="metric-label" data-i18n="m1Label">Most Urgent Deadline</span>
+          <strong class="metric-val danger">ICX → SODA · Dec 31, 2026</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label" data-i18n="m2Label">Transparent Router Fee</span>
+          <strong class="metric-val">0.30% (30 bps) via LI.FI</strong>
+        </div>
+        <div class="metric-card">
+          <span class="metric-label" data-i18n="m3Label">Custody Model</span>
+          <strong class="metric-val ok" data-i18n="m3Val">100% Unsigned Tx / Wallet Sign</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="migrations">
+      <div class="section-head">
+        <h2 data-i18n="migTitle">Active Token Migrations (Primary-Verified Links)</h2>
+        <p data-i18n="migSub">Always verify URLs against official announcements. Never enter a seed phrase anywhere.</p>
+      </div>
+      <div id="migrationGrid" class="migration-grid"></div>
+    </section>
+
+    <section class="section" id="escape-router">
+      <div class="section-head">
+        <h2 data-i18n="routerTitle">Non-Custodial Escape Swap &amp; Cross-Chain Exit (LI.FI)</h2>
+        <p data-i18n="routerSub">
+          Quote an instant exit to USDC/ETH/SOL across EVM &amp; Solana and generate an unsigned transaction payload. Transparent 0.30% (30 bps) distribution fee disclosed upfront.
+        </p>
+      </div>
+
+      <form id="quoteForm" class="router-card">
+        <div class="form-grid">
+          <label>
+            <span data-i18n="fromChainLbl">Source Chain</span>
+            <select id="fromChain"></select>
+          </label>
+          <label>
+            <span data-i18n="toChainLbl">Destination Chain</span>
+            <select id="toChain"></select>
+          </label>
+          <label>
+            <span data-i18n="fromTokenLbl">Source Token (or paste verified contract)</span>
+            <select id="fromTokenSelect"></select>
+            <input id="fromTokenCustom" type="text" placeholder="Optional custom ERC-20 / SPL address" />
+          </label>
+          <label>
+            <span data-i18n="toTokenLbl">Destination Token</span>
+            <select id="toTokenSelect"></select>
+          </label>
+          <label>
+            <span data-i18n="amountLbl">Amount</span>
+            <input id="amountInput" type="text" value="1000" required />
+          </label>
+          <label>
+            <span data-i18n="walletLbl">Your Wallet Address (Public Only — Never a Private Key)</span>
+            <input id="walletInput" type="text" value="0xa22BbF67c85264e2606E133315858f9567DEfF8D" required />
+          </label>
+        </div>
+
+        <div class="fee-banner">
+          <strong data-i18n="feeDisclosureTitle">Transparent Fee Disclosure:</strong>
+          <span data-i18n="feeDisclosureBody">
+            ChainExit attaches a 0.30% (0.003) LI.FI distributionFee paid atomically on-chain in the same transaction (plus standard LI.FI / bridge / gas costs). Zero custody, zero hidden markup.
+          </span>
+        </div>
+
+        <div class="router-actions">
+          <button type="submit" id="btnQuote" class="btn-primary" data-i18n="btnQuote">Get Live LI.FI Quote &amp; Unsigned Tx</button>
+          <button type="button" id="btnDemoQuote" class="btn-secondary" data-i18n="btnDemoQuote">Preview Offline Simulation</button>
+        </div>
+      </form>
+
+      <div id="quoteResult" class="quote-result hidden" aria-live="polite"></div>
+    </section>
+
+    <section class="section safety-net" id="keep-safety-net-open">
+      <div class="section-head">
+        <div class="hero-kicker" data-i18n="pgKicker">PUBLIC GOODS INFRASTRUCTURE · SAVE-TO-TIP</div>
+        <h2 data-i18n="pgTitle">Keep the Safety Net Open</h2>
+        <p data-i18n="pgDesc">
+          Zero-custody, MIT-licensed emergency safety infrastructure that prevents avoidable liquidations and stranded cross-chain funds. If this tool helped you avoid a missed deadline or phishing trap, you can voluntarily support open-source maintenance on any of 10 chains.
+        </p>
+      </div>
+
+      <div id="qfBanner" class="qf-banner hidden">
+        <strong id="qfLabel"></strong>
+        <a id="qfLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-secondary">Open QF Round</a>
+      </div>
+
+      <div id="walletGrid" class="wallet-grid"></div>
+
+      <p class="disclaimer" id="donationDisclaimer"></p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>ChainExit · MIT License · Non-Custodial Public Infrastructure</span>
+      <span>No private keys collected · Verify all contracts on-chain before signing</span>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
